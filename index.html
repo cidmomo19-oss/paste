@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Secure Link</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.4.4/lz-string.min.js"></script>
+
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f8fafc; color: #334155; }
+        .hidden { display: none !important; }
+        .btn-primary { background-color: #2563eb; color: white; transition: all 0.2s; }
+        .btn-primary:active { transform: scale(0.98); background-color: #1d4ed8; }
+        
+        /* PROTEKSI ANTI MALING */
+        .protected-content {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            cursor: default;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- 1. CREATE VIEW (PEMBUATAN) -->
+    <div id="create-view" class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-gray-200 p-8 hidden">
+        <div class="flex items-center gap-3 mb-6">
+            <div class="p-3 bg-blue-50 rounded-full text-blue-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            </div>
+            <h1 class="text-xl font-bold text-gray-800">Pastelink</h1>
+        </div>
+        
+        <!-- Input Area -->
+        <textarea id="input-text" class="w-full h-32 p-4 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-sm transition" placeholder="Paste link video / teks di sini..."></textarea>
+        
+        <div class="mt-4">
+            <button onclick="generateLink()" class="w-full btn-primary font-bold py-3.5 rounded-xl shadow-lg shadow-blue-500/30 flex justify-center items-center">
+                Encrypt & Generate Link
+            </button>
+        </div>
+
+        <!-- AREA HASIL -->
+        <div id="result-area" class="hidden mt-6 pt-6 border-t border-gray-100">
+            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Long Encrypted URL</p>
+            <div class="flex gap-2 mb-6">
+                <input type="text" id="result-url" class="flex-1 bg-blue-50 text-blue-800 text-xs font-mono p-3 rounded-lg border border-blue-100 outline-none" readonly>
+                <button onclick="copyLink()" class="bg-gray-800 text-white px-4 rounded-lg font-bold text-xs hover:bg-gray-900">Copy</button>
+            </div>
+
+            <!-- 12 PILIHAN SHORTENER -->
+            <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                <p class="text-[10px] text-gray-500 font-bold mb-3 text-center uppercase">👇 AUTO-FILL SHORTENERS (KLIK AJA) 👇</p>
+                
+                <!-- Grid 3 Kolom biar muat banyak -->
+                <div class="grid grid-cols-3 gap-2">
+                    
+                    <!-- TOP TIER -->
+                    <a id="btn-tinyurl" href="#" target="_blank" class="flex items-center justify-center bg-blue-600 text-white py-2 rounded text-[10px] font-bold hover:bg-blue-700 transition">TinyURL</a>
+                    <a id="btn-isgd" href="#" target="_blank" class="flex items-center justify-center bg-blue-600 text-white py-2 rounded text-[10px] font-bold hover:bg-blue-700 transition">Is.gd</a>
+                    <a id="btn-vgd" href="#" target="_blank" class="flex items-center justify-center bg-blue-600 text-white py-2 rounded text-[10px] font-bold hover:bg-blue-700 transition">V.gd</a>
+
+                    <!-- DIRECT API -->
+                    <a id="btn-ulvis" href="#" target="_blank" class="flex items-center justify-center bg-indigo-500 text-white py-2 rounded text-[10px] font-bold hover:bg-indigo-600 transition">Ulvis</a>
+                    <a id="btn-dagd" href="#" target="_blank" class="flex items-center justify-center bg-indigo-500 text-white py-2 rounded text-[10px] font-bold hover:bg-indigo-600 transition">Da.gd</a>
+                    <a id="btn-chilp" href="#" target="_blank" class="flex items-center justify-center bg-indigo-500 text-white py-2 rounded text-[10px] font-bold hover:bg-indigo-600 transition">Chilp.it</a>
+
+                    <!-- ALTERNATIVE / RUSSIAN -->
+                    <a id="btn-clck" href="#" target="_blank" class="flex items-center justify-center bg-red-500 text-white py-2 rounded text-[10px] font-bold hover:bg-red-600 transition">Clck.ru</a>
+                    <a id="btn-qps" href="#" target="_blank" class="flex items-center justify-center bg-red-500 text-white py-2 rounded text-[10px] font-bold hover:bg-red-600 transition">Qps.ru</a>
+                    <a id="btn-rlu" href="#" target="_blank" class="flex items-center justify-center bg-red-500 text-white py-2 rounded text-[10px] font-bold hover:bg-red-600 transition">Rlu.ru</a>
+
+                    <!-- EXTRA -->
+                    <a id="btn-cuttus" href="#" target="_blank" class="flex items-center justify-center bg-gray-600 text-white py-2 rounded text-[10px] font-bold hover:bg-gray-700 transition">Cutt.us</a>
+                    <a id="btn-osdb" href="#" target="_blank" class="flex items-center justify-center bg-gray-600 text-white py-2 rounded text-[10px] font-bold hover:bg-gray-700 transition">Osdb</a>
+                    <a id="btn-clean" href="#" target="_blank" class="flex items-center justify-center bg-gray-600 text-white py-2 rounded text-[10px] font-bold hover:bg-gray-700 transition">CleanUri</a>
+
+                </div>
+                <p class="text-[9px] text-gray-400 mt-2 text-center italic">Tips: Jika satu gagal, coba tombol di sebelahnya.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. CONTENT VIEW (LANGSUNG BUKA) -->
+    <div id="content-view" class="w-full max-w-2xl bg-white rounded-2xl shadow-lg border border-gray-200 p-6 hidden">
+        <div class="flex justify-between items-center border-b border-gray-100 pb-4 mb-4">
+            <div class="flex items-center gap-2 text-green-600">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span class="text-xs font-bold uppercase tracking-widest">Ready to view</span>
+            </div>
+            <a href="/" class="text-gray-400 hover:text-blue-600 transition">New</a>
+        </div>
+        
+        <!-- KONTEN -->
+        <div id="final-content" class="protected-content text-gray-800 text-[17px] leading-relaxed whitespace-pre-wrap break-all select-none"></div>
+        
+        <p class="mt-8 text-[10px] text-gray-300 text-center uppercase tracking-widest">Secure Viewer</p>
+    </div>
+
+    <script>
+        // --- CONFIG IKLAN ---
+        const SMARTLINKS = [
+            "https://otieu.com/4/10390860", 
+            "https://petsrulefondness.com/bmaye227ji?key=21143f6352edf65a6b64615e9bb37bb9"
+        ];
+        
+        // KUNCI STATIS (Tanpa Password)
+        const PUBLIC_KEY = "NO_PASS_JUST_ADS"; 
+
+        // --- PROTEKSI ---
+        document.addEventListener('contextmenu', event => {
+            if (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA') return true;
+            event.preventDefault();
+        });
+        document.addEventListener('keydown', event => {
+            if (event.ctrlKey && (event.key === 'u' || event.key === 's')) event.preventDefault();
+            if(event.keyCode == 123) event.preventDefault();
+        });
+
+        // --- INIT ---
+        const createView = document.getElementById('create-view');
+        const contentView = document.getElementById('content-view');
+
+        function init() {
+            const hash = window.location.hash.substring(1);
+            if (!hash) { 
+                createView.classList.remove('hidden'); 
+            } else {
+                decryptContent();
+            }
+        }
+
+        // --- GENERATE & SETUP 12 LINKS ---
+        function generateLink() {
+            const text = document.getElementById('input-text').value;
+            if (!text) return;
+
+            // Enkripsi
+            const encrypted = CryptoJS.AES.encrypt(text, PUBLIC_KEY).toString();
+            const compressed = LZString.compressToEncodedURIComponent(encrypted);
+            const longUrl = window.location.origin + window.location.pathname + '#_' + compressed;
+            const encodedUrl = encodeURIComponent(longUrl);
+
+            document.getElementById('result-area').classList.remove('hidden');
+            document.getElementById('result-url').value = longUrl;
+
+            // --- SETTING LINK UNTUK 12 TOMBOL ---
+            
+            // 1. TinyURL (Form Fill)
+            document.getElementById('btn-tinyurl').href = `https://tinyurl.com/create.php?url=${encodedUrl}`;
+            
+            // 2. Is.gd (Form Fill)
+            document.getElementById('btn-isgd').href = `https://is.gd/create.php?format=simple&url=${encodedUrl}`;
+            
+            // 3. V.gd (Form Fill)
+            document.getElementById('btn-vgd').href = `https://v.gd/create.php?format=simple&url=${encodedUrl}`;
+            
+            // 4. Ulvis (Direct API)
+            document.getElementById('btn-ulvis').href = `https://ulvis.net/api.php?url=${encodedUrl}`;
+            
+            // 5. Da.gd (Direct API)
+            document.getElementById('btn-dagd').href = `https://da.gd/shorten?url=${encodedUrl}`;
+            
+            // 6. Chilp.it (Direct API)
+            document.getElementById('btn-chilp').href = `http://chilp.it/api.php?url=${encodedUrl}`;
+            
+            // 7. Clck.ru (Russian Yandex)
+            document.getElementById('btn-clck').href = `https://clck.ru/--?url=${encodedUrl}`;
+            
+            // 8. Qps.ru (Russian)
+            document.getElementById('btn-qps').href = `http://qps.ru/api?url=${encodedUrl}`;
+            
+            // 9. Rlu.ru (Russian)
+            document.getElementById('btn-rlu').href = `http://rlu.ru/index.pl?url=${encodedUrl}`;
+            
+            // 10. Cutt.us (Direct API)
+            document.getElementById('btn-cuttus').href = `https://cutt.us/api.php?url=${encodedUrl}`;
+            
+            // 11. Osdb.link
+            document.getElementById('btn-osdb').href = `https://osdb.link/?url=${encodedUrl}`;
+            
+            // 12. CleanUri (Form Fill)
+            document.getElementById('btn-clean').href = `https://cleanuri.com/?url=${encodedUrl}`;
+        }
+
+        // --- DECRYPT ---
+        function decryptContent() {
+            try {
+                const rawHash = window.location.hash.substring(1);
+                // Buang prefix "_", ambil sisanya
+                const data = rawHash.substring(1); 
+                
+                const decompressed = LZString.decompressFromEncodedURIComponent(data);
+                if (!decompressed) throw new Error();
+                
+                const bytes = CryptoJS.AES.decrypt(decompressed, PUBLIC_KEY);
+                const original = bytes.toString(CryptoJS.enc.Utf8);
+                
+                if (!original) throw new Error();
+
+                createView.classList.add('hidden');
+                contentView.classList.remove('hidden');
+
+                const htmlContent = original.replace(/(https?:\/\/[^\s]+)/g, 
+                    '<a href="$1" target="_blank" class="gacor-link text-blue-600 font-medium underline hover:text-blue-800 cursor-pointer pointer-events-auto relative z-50">$1</a>');
+                
+                document.getElementById('final-content').innerHTML = htmlContent;
+                
+                initAggressiveAds();
+            } catch (e) { 
+                alert("Link Rusak atau Data Corrupt.");
+                window.location.hash = "";
+                window.location.reload();
+            }
+        }
+
+        function copyLink() {
+            const el = document.getElementById("result-url");
+            el.select();
+            document.execCommand("copy");
+            const btn = event.target;
+            btn.innerText = "Copied!";
+            setTimeout(() => btn.innerText = "Copy", 1500);
+        }
+
+        // --- SEQUENTIAL ADS LOGIC ---
+        function initAggressiveAds() {
+            window.history.pushState(null, null, window.location.href);
+            window.onpopstate = function () { window.history.pushState(null, null, window.location.href); };
+
+            document.addEventListener('click', function(e) {
+                const target = e.target.closest('a');
+                if (target && target.classList.contains('gacor-link')) {
+                    e.preventDefault(); 
+
+                    // Rotasi Berurutan
+                    let currentIndex = parseInt(localStorage.getItem('ad_sequence_idx') || "0");
+                    if (currentIndex >= SMARTLINKS.length) currentIndex = 0;
+                    
+                    const selectedAd = SMARTLINKS[currentIndex];
+                    const nextIndex = (currentIndex + 1) % SMARTLINKS.length;
+                    localStorage.setItem('ad_sequence_idx', nextIndex);
+
+                    window.open(target.href, '_blank');
+                    window.location.replace(selectedAd);
+                }
+            }, true);
+        }
+
+        init();
+    </script>
+</body>
+</html>
