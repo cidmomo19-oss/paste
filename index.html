@@ -14,7 +14,6 @@
         .btn-primary { background-color: #2563eb; color: white; transition: all 0.2s; }
         .btn-primary:active { transform: scale(0.98); background-color: #1d4ed8; }
         
-        /* PROTEKSI ANTI MALING */
         .protected-content {
             -webkit-user-select: none;
             -moz-user-select: none;
@@ -24,39 +23,76 @@
             cursor: default;
         }
 
-        /* MODAL ANTI ADBLOCK - Dibuat sangat tinggi Z-Index nya */
-        #adblock-modal {
-            backdrop-filter: blur(8px);
+        /* STYLE LINK ACAK */
+        .scrambled-link {
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: -0.5px;
+            word-break: break-all;
+            background: #eff6ff;
+            padding: 2px 4px;
+            border-radius: 4px;
+            border: 1px dashed #bfdbfe;
         }
+        .scrambled-link:hover {
+            background: #dbeafe;
+            border-style: solid;
+        }
+
+        /* --- STYLES MODAL ADBLOCK --- */
+        #adblock-modal {
+            z-index: 99999;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            background-color: rgba(15, 23, 42, 0.85);
+            transition: all 0.3s ease-out;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.95);
+        }
+
+        #adblock-modal.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        /* Element Jebakan HTML */
+        .pub_300x250 { width: 300px; height: 250px; background: transparent; }
+        .adsbox { width: 1px; height: 1px; background: transparent; }
     </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4">
 
-    <!-- ELEMENT JEBAKAN ADBLOCK (JANGAN DIHAPUS) -->
-    <!-- Adblocker biasanya otomatis menyembunyikan element dengan class 'adsbox', 'ad-banner', dll -->
-    <div id="ad-detection" class="adsbox ad-banner ads-area" style="position:absolute; top:-1000px; left:-1000px; width:1px; height:1px;">&nbsp;</div>
+    <!-- STATIC BAIT -->
+    <div id="static-bait" class="pub_300x250 adsbox ad-text ad-banner" style="position:fixed; top:-9999px; left:-9999px;">&nbsp;</div>
 
-    <!-- MODAL PERINGATAN ADBLOCK (Hidden by default) -->
-    <div id="adblock-modal" class="fixed inset-0 bg-slate-900/95 z-[9999] hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center border-2 border-red-500">
-            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <!-- MODAL ADBLOCK -->
+    <div id="adblock-modal" class="fixed inset-0 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-8 text-center relative border border-white/20 ring-1 ring-gray-900/5">
+            <div class="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner ring-8 ring-red-50/50">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                 </svg>
             </div>
-            <h2 class="text-xl font-bold text-gray-800 mb-2">ADBLOCK TERDETEKSI!</h2>
-            <p class="text-sm text-gray-600 mb-6 leading-relaxed">
-                Mohon maaf, website ini tidak dapat diakses jika Anda menggunakan <b>Adblock</b> atau <b>Brave Shield</b>.
-                <br><br>
-                Silakan matikan Adblock Anda untuk melanjutkan. Kami butuh iklan agar layanan ini tetap gratis.
-            </p>
-            <button onclick="window.location.reload()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl transition shadow-lg shadow-red-500/30">
-                SAYA SUDAH MATIKAN ADBLOCK
+            <h2 class="text-2xl font-black text-gray-800 mb-3 tracking-tight">Adblock Terdeteksi</h2>
+            <div class="space-y-4 mb-8">
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    Sistem kami mendeteksi penghalang iklan aktif. Website ini 100% gratis, namun kami mengandalkan iklan untuk biaya server.
+                </p>
+                <div class="bg-blue-50 p-3 rounded-xl border border-blue-100">
+                    <p class="text-blue-800 text-xs font-medium font-mono">
+                        "Bantu matikan Adblock demi operasional & uang jajan admin ya, Kak! ☕"
+                    </p>
+                </div>
+            </div>
+            <button onclick="window.location.reload()" class="w-full bg-gray-900 hover:bg-gray-800 text-white font-bold py-4 px-6 rounded-2xl transition-all transform active:scale-95 shadow-xl shadow-gray-900/20 flex items-center justify-center gap-3 group">
+                <span>Saya Sudah Matikan</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400 group-hover:text-white transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
             </button>
         </div>
     </div>
 
-    <!-- 1. CREATE VIEW (PEMBUATAN) -->
+    <!-- CREATE VIEW -->
     <div id="create-view" class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-gray-200 p-8 hidden">
         <div class="flex items-center gap-3 mb-6">
             <div class="p-3 bg-blue-50 rounded-full text-blue-600">
@@ -64,58 +100,38 @@
             </div>
             <h1 class="text-xl font-bold text-gray-800">Pastelink</h1>
         </div>
-        
-        <!-- Input Area -->
         <textarea id="input-text" class="w-full h-32 p-4 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-sm transition" placeholder="Paste link video / teks di sini..."></textarea>
-        
         <div class="mt-4">
             <button onclick="generateLink()" class="w-full btn-primary font-bold py-3.5 rounded-xl shadow-lg shadow-blue-500/30 flex justify-center items-center">
                 Encrypt & Generate Link
             </button>
         </div>
-
-        <!-- AREA HASIL -->
         <div id="result-area" class="hidden mt-6 pt-6 border-t border-gray-100">
             <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Long Encrypted URL</p>
             <div class="flex gap-2 mb-6">
                 <input type="text" id="result-url" class="flex-1 bg-blue-50 text-blue-800 text-xs font-mono p-3 rounded-lg border border-blue-100 outline-none" readonly>
                 <button onclick="copyLink()" class="bg-gray-800 text-white px-4 rounded-lg font-bold text-xs hover:bg-gray-900">Copy</button>
             </div>
-
-            <!-- 12 PILIHAN SHORTENER -->
             <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
-                <p class="text-[10px] text-gray-500 font-bold mb-3 text-center uppercase">👇 AUTO-FILL SHORTENERS (KLIK AJA) 👇</p>
-                
-                <!-- Grid 3 Kolom biar muat banyak -->
                 <div class="grid grid-cols-3 gap-2">
-                    
-                    <!-- TOP TIER -->
                     <a id="btn-tinyurl" href="#" target="_blank" class="flex items-center justify-center bg-blue-600 text-white py-2 rounded text-[10px] font-bold hover:bg-blue-700 transition">TinyURL</a>
                     <a id="btn-isgd" href="#" target="_blank" class="flex items-center justify-center bg-blue-600 text-white py-2 rounded text-[10px] font-bold hover:bg-blue-700 transition">Is.gd</a>
                     <a id="btn-vgd" href="#" target="_blank" class="flex items-center justify-center bg-blue-600 text-white py-2 rounded text-[10px] font-bold hover:bg-blue-700 transition">V.gd</a>
-
-                    <!-- DIRECT API -->
                     <a id="btn-ulvis" href="#" target="_blank" class="flex items-center justify-center bg-indigo-500 text-white py-2 rounded text-[10px] font-bold hover:bg-indigo-600 transition">Ulvis</a>
                     <a id="btn-dagd" href="#" target="_blank" class="flex items-center justify-center bg-indigo-500 text-white py-2 rounded text-[10px] font-bold hover:bg-indigo-600 transition">Da.gd</a>
                     <a id="btn-chilp" href="#" target="_blank" class="flex items-center justify-center bg-indigo-500 text-white py-2 rounded text-[10px] font-bold hover:bg-indigo-600 transition">Chilp.it</a>
-
-                    <!-- ALTERNATIVE / RUSSIAN -->
                     <a id="btn-clck" href="#" target="_blank" class="flex items-center justify-center bg-red-500 text-white py-2 rounded text-[10px] font-bold hover:bg-red-600 transition">Clck.ru</a>
                     <a id="btn-qps" href="#" target="_blank" class="flex items-center justify-center bg-red-500 text-white py-2 rounded text-[10px] font-bold hover:bg-red-600 transition">Qps.ru</a>
                     <a id="btn-rlu" href="#" target="_blank" class="flex items-center justify-center bg-red-500 text-white py-2 rounded text-[10px] font-bold hover:bg-red-600 transition">Rlu.ru</a>
-
-                    <!-- EXTRA -->
                     <a id="btn-cuttus" href="#" target="_blank" class="flex items-center justify-center bg-gray-600 text-white py-2 rounded text-[10px] font-bold hover:bg-gray-700 transition">Cutt.us</a>
                     <a id="btn-osdb" href="#" target="_blank" class="flex items-center justify-center bg-gray-600 text-white py-2 rounded text-[10px] font-bold hover:bg-gray-700 transition">Osdb</a>
                     <a id="btn-clean" href="#" target="_blank" class="flex items-center justify-center bg-gray-600 text-white py-2 rounded text-[10px] font-bold hover:bg-gray-700 transition">CleanUri</a>
-
                 </div>
-                <p class="text-[9px] text-gray-400 mt-2 text-center italic">Tips: Jika satu gagal, coba tombol di sebelahnya.</p>
             </div>
         </div>
     </div>
 
-    <!-- 2. CONTENT VIEW (LANGSUNG BUKA) -->
+    <!-- VIEW KONTEN -->
     <div id="content-view" class="w-full max-w-2xl bg-white rounded-2xl shadow-lg border border-gray-200 p-6 hidden">
         <div class="flex justify-between items-center border-b border-gray-100 pb-4 mb-4">
             <div class="flex items-center gap-2 text-green-600">
@@ -125,166 +141,185 @@
             <a href="/" class="text-gray-400 hover:text-blue-600 transition">New</a>
         </div>
         
-        <!-- KONTEN -->
         <div id="final-content" class="protected-content text-gray-800 text-[17px] leading-relaxed whitespace-pre-wrap break-all select-none"></div>
         
         <p class="mt-8 text-[10px] text-gray-300 text-center uppercase tracking-widest">Secure Viewer</p>
     </div>
 
     <script>
-        // --- LOGIKA ANTI ADBLOCK ---
-        function detectAdBlock() {
-            const bait = document.getElementById('ad-detection');
-            const modal = document.getElementById('adblock-modal');
-            
-            // Cek 1: Apakah element bait memiliki tinggi/lebar (Adblocker biasanya force height:0 atau display:none)
-            if (bait) {
-                const baitStyle = window.getComputedStyle(bait);
-                if (baitStyle.display === 'none' || baitStyle.visibility === 'hidden' || bait.offsetHeight === 0) {
-                    showAdblockWarning();
-                }
-            } else {
-                // Cek 2: Element bait dihapus total oleh adblocker
-                showAdblockWarning();
-            }
-
-            // Cek 3: Test Request (Opsional, tapi efektif)
-            fetch('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', { method: 'HEAD', mode: 'no-cors' })
-                .then(() => {
-                    // Berhasil load, aman
-                })
-                .catch(() => {
-                    // Gagal load script iklan umum -> Kemungkinan besar diblokir
-                    showAdblockWarning();
-                });
-        }
-
-        function showAdblockWarning() {
-            const modal = document.getElementById('adblock-modal');
-            modal.classList.remove('hidden');
-            // Matikan scroll pada body
-            document.body.style.overflow = 'hidden';
-        }
-
-        // Jalankan deteksi setelah halaman load (tunda 800ms agar adblocker sempat bekerja)
-        window.addEventListener('load', function() {
-            setTimeout(detectAdBlock, 800);
-        });
-
-        // --- CONFIG IKLAN ---
+        // ===============================================
+        //  CONFIG: MEMORY & ADS
+        // ===============================================
+        const MEMORY_KEY = "secure_link_cache";
+        const MEMORY_TTL = 2 * 60 * 60 * 1000; // 2 JAM (dalam milidetik)
+        
         const SMARTLINKS = [
             "https://otieu.com/4/10390860", 
             "https://petsrulefondness.com/bmaye227ji?key=21143f6352edf65a6b64615e9bb37bb9"
         ];
-        
-        // KUNCI STATIS (Tanpa Password)
         const PUBLIC_KEY = "NO_PASS_JUST_ADS"; 
 
-        // --- PROTEKSI ---
-        document.addEventListener('contextmenu', event => {
-            if (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA') return true;
-            event.preventDefault();
-        });
-        document.addEventListener('keydown', event => {
-            if (event.ctrlKey && (event.key === 'u' || event.key === 's')) event.preventDefault();
-            if(event.keyCode == 123) event.preventDefault();
-        });
 
-        // --- INIT ---
-        const createView = document.getElementById('create-view');
-        const contentView = document.getElementById('content-view');
+        // ===============================================
+        //  ANTI ADBLOCK (ULTIMATE)
+        // ===============================================
+        var adblockModal = document.getElementById('adblock-modal');
+        var isModalShown = false;
 
-        function init() {
-            const hash = window.location.hash.substring(1);
-            if (!hash) { 
-                createView.classList.remove('hidden'); 
-            } else {
-                decryptContent();
+        function showModal() {
+            if (isModalShown) return;
+            isModalShown = true;
+            adblockModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function checkStaticBait() {
+            var bait = document.getElementById('static-bait');
+            if (!bait) { showModal(); return; }
+            var style = window.getComputedStyle(bait);
+            if (style.display === 'none' || style.visibility === 'hidden' || bait.offsetHeight === 0) {
+                showModal();
             }
         }
 
-        // --- GENERATE & SETUP 12 LINKS ---
-        function generateLink() {
-            const text = document.getElementById('input-text').value;
-            if (!text) return;
-
-            // Enkripsi
-            const encrypted = CryptoJS.AES.encrypt(text, PUBLIC_KEY).toString();
-            const compressed = LZString.compressToEncodedURIComponent(encrypted);
-            const longUrl = window.location.origin + window.location.pathname + '#_' + compressed;
-            const encodedUrl = encodeURIComponent(longUrl);
-
-            document.getElementById('result-area').classList.remove('hidden');
-            document.getElementById('result-url').value = longUrl;
-
-            // --- SETTING LINK UNTUK 12 TOMBOL ---
-            
-            // 1. TinyURL (Form Fill)
-            document.getElementById('btn-tinyurl').href = `https://tinyurl.com/create.php?url=${encodedUrl}`;
-            
-            // 2. Is.gd (Form Fill)
-            document.getElementById('btn-isgd').href = `https://is.gd/create.php?format=simple&url=${encodedUrl}`;
-            
-            // 3. V.gd (Form Fill)
-            document.getElementById('btn-vgd').href = `https://v.gd/create.php?format=simple&url=${encodedUrl}`;
-            
-            // 4. Ulvis (Direct API)
-            document.getElementById('btn-ulvis').href = `https://ulvis.net/api.php?url=${encodedUrl}`;
-            
-            // 5. Da.gd (Direct API)
-            document.getElementById('btn-dagd').href = `https://da.gd/shorten?url=${encodedUrl}`;
-            
-            // 6. Chilp.it (Direct API)
-            document.getElementById('btn-chilp').href = `http://chilp.it/api.php?url=${encodedUrl}`;
-            
-            // 7. Clck.ru (Russian Yandex)
-            document.getElementById('btn-clck').href = `https://clck.ru/--?url=${encodedUrl}`;
-            
-            // 8. Qps.ru (Russian)
-            document.getElementById('btn-qps').href = `http://qps.ru/api?url=${encodedUrl}`;
-            
-            // 9. Rlu.ru (Russian)
-            document.getElementById('btn-rlu').href = `http://rlu.ru/index.pl?url=${encodedUrl}`;
-            
-            // 10. Cutt.us (Direct API)
-            document.getElementById('btn-cuttus').href = `https://cutt.us/api.php?url=${encodedUrl}`;
-            
-            // 11. Osdb.link
-            document.getElementById('btn-osdb').href = `https://osdb.link/?url=${encodedUrl}`;
-            
-            // 12. CleanUri (Form Fill)
-            document.getElementById('btn-clean').href = `https://cleanuri.com/?url=${encodedUrl}`;
+        function checkNetwork() {
+            if(window.fetch) {
+                fetch('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', { 
+                    method: 'HEAD', mode: 'no-cors' 
+                }).catch(() => { showModal(); });
+            }
         }
 
-        // --- DECRYPT ---
+        checkStaticBait();
+        checkNetwork();
+        setInterval(function() { if(!isModalShown) checkStaticBait(); }, 1000);
+
+
+        // ===============================================
+        //  LOGIKA UTAMA APLIKASI
+        // ===============================================
+        const createView = document.getElementById('create-view');
+        const contentView = document.getElementById('content-view');
+
+        // --- INIT FUNCTION: CEK HASH ATAU CEK MEMORY ---
+        function init() {
+            const hash = window.location.hash.substring(1);
+            
+            // PRIORITAS 1: Jika ada Hash di URL (Link Baru Diklik)
+            if (hash) { 
+                decryptContent();
+                return;
+            }
+
+            // PRIORITAS 2: Cek Memory Browser (Jika User Tekan Back / Reload)
+            const cachedData = localStorage.getItem(MEMORY_KEY);
+            if (cachedData) {
+                try {
+                    const parsed = JSON.parse(cachedData);
+                    const now = new Date().getTime();
+
+                    // Cek apakah data masih fresh (belum lewat 2 jam)
+                    if (now - parsed.timestamp < MEMORY_TTL) {
+                        // Restore konten dari memori
+                        renderContentToView(parsed.content);
+                        return;
+                    } else {
+                        // Data kadaluarsa, hapus
+                        localStorage.removeItem(MEMORY_KEY);
+                    }
+                } catch(e) {
+                    localStorage.removeItem(MEMORY_KEY);
+                }
+            }
+
+            // Kalo gak ada Hash & Gak ada Memory -> Tampilkan Form Buat Link
+            createView.classList.remove('hidden'); 
+        }
+
+        // --- DEKRIPSI DARI URL ---
         function decryptContent() {
             try {
                 const rawHash = window.location.hash.substring(1);
-                // Buang prefix "_", ambil sisanya
-                const data = rawHash.substring(1); 
+                // Handle kasus kadang ada double hash atau prefix
+                const data = rawHash.startsWith('_') ? rawHash.substring(1) : rawHash;
                 
                 const decompressed = LZString.decompressFromEncodedURIComponent(data);
                 if (!decompressed) throw new Error();
-                
                 const bytes = CryptoJS.AES.decrypt(decompressed, PUBLIC_KEY);
                 const original = bytes.toString(CryptoJS.enc.Utf8);
-                
                 if (!original) throw new Error();
 
-                createView.classList.add('hidden');
-                contentView.classList.remove('hidden');
+                // 1. Simpan ke Memory (Cache) dengan Timestamp
+                const cachePayload = {
+                    content: original,
+                    timestamp: new Date().getTime()
+                };
+                localStorage.setItem(MEMORY_KEY, JSON.stringify(cachePayload));
 
-                const htmlContent = original.replace(/(https?:\/\/[^\s]+)/g, 
-                    '<a href="$1" target="_blank" class="gacor-link text-blue-600 font-medium underline hover:text-blue-800 cursor-pointer pointer-events-auto relative z-50">$1</a>');
-                
-                document.getElementById('final-content').innerHTML = htmlContent;
-                
-                initAggressiveAds();
+                // 2. Bersihkan URL (Hapus jejak hash)
+                if (window.history.replaceState) {
+                    window.history.replaceState(null, document.title, window.location.pathname + window.location.search);
+                }
+
+                // 3. Render
+                renderContentToView(original);
+
             } catch (e) { 
                 alert("Link Rusak atau Data Corrupt.");
                 window.location.hash = "";
                 window.location.reload();
             }
+        }
+
+        // --- FUNGSI RENDER (TAMPILKAN KE LAYAR + ACAK LINK) ---
+        function renderContentToView(textData) {
+            createView.classList.add('hidden');
+            contentView.classList.remove('hidden');
+
+            const htmlContent = textData.replace(/(https?:\/\/[^\s]+)/g, function(url) {
+                var scrambledText = shuffleString(url);
+                return '<a href="' + url + '" target="_blank" class="gacor-link scrambled-link text-blue-600 font-medium hover:text-blue-800 cursor-pointer pointer-events-auto relative z-50" title="Click to open: ' + url + '">' + scrambledText + '</a>';
+            });
+            
+            document.getElementById('final-content').innerHTML = htmlContent;
+            initAggressiveAds();
+        }
+
+        function shuffleString(str) {
+            var arr = str.split('');
+            for (var i = arr.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var temp = arr[i]; arr[i] = arr[j]; arr[j] = temp;
+            }
+            return arr.join('');
+        }
+
+        function generateLink() {
+            const text = document.getElementById('input-text').value;
+            if (!text) return;
+
+            const encrypted = CryptoJS.AES.encrypt(text, PUBLIC_KEY).toString();
+            const compressed = LZString.compressToEncodedURIComponent(encrypted);
+            // Tambahkan prefix '_' agar konsisten
+            const longUrl = window.location.origin + window.location.pathname + '#_' + compressed;
+            const encodedUrl = encodeURIComponent(longUrl);
+
+            document.getElementById('result-area').classList.remove('hidden');
+            document.getElementById('result-url').value = longUrl;
+            
+            // Auto Links (Disingkat biar rapi, isinya sama)
+            document.getElementById('btn-tinyurl').href = "https://tinyurl.com/create.php?url=" + encodedUrl;
+            document.getElementById('btn-isgd').href = "https://is.gd/create.php?format=simple&url=" + encodedUrl;
+            document.getElementById('btn-vgd').href = "https://v.gd/create.php?format=simple&url=" + encodedUrl;
+            document.getElementById('btn-ulvis').href = "https://ulvis.net/api.php?url=" + encodedUrl;
+            document.getElementById('btn-dagd').href = "https://da.gd/shorten?url=" + encodedUrl;
+            document.getElementById('btn-chilp').href = "http://chilp.it/api.php?url=" + encodedUrl;
+            document.getElementById('btn-clck').href = "https://clck.ru/--?url=" + encodedUrl;
+            document.getElementById('btn-qps').href = "http://qps.ru/api?url=" + encodedUrl;
+            document.getElementById('btn-rlu').href = "http://rlu.ru/index.pl?url=" + encodedUrl;
+            document.getElementById('btn-cuttus').href = "https://cutt.us/api.php?url=" + encodedUrl;
+            document.getElementById('btn-osdb').href = "https://osdb.link/?url=" + encodedUrl;
+            document.getElementById('btn-clean').href = "https://cleanuri.com/?url=" + encodedUrl;
         }
 
         function copyLink() {
@@ -293,32 +328,39 @@
             document.execCommand("copy");
             const btn = event.target;
             btn.innerText = "Copied!";
-            setTimeout(() => btn.innerText = "Copy", 1500);
+            setTimeout(function() { btn.innerText = "Copy"; }, 1500);
         }
 
-        // --- SEQUENTIAL ADS LOGIC ---
+        // --- IKLAN AGRESIF ---
         function initAggressiveAds() {
             window.history.pushState(null, null, window.location.href);
             window.onpopstate = function () { window.history.pushState(null, null, window.location.href); };
 
             document.addEventListener('click', function(e) {
-                const target = e.target.closest('a');
+                var target = e.target.closest('a');
                 if (target && target.classList.contains('gacor-link')) {
                     e.preventDefault(); 
-
-                    // Rotasi Berurutan
-                    let currentIndex = parseInt(localStorage.getItem('ad_sequence_idx') || "0");
+                    var currentIndex = parseInt(localStorage.getItem('ad_sequence_idx') || "0");
                     if (currentIndex >= SMARTLINKS.length) currentIndex = 0;
-                    
-                    const selectedAd = SMARTLINKS[currentIndex];
-                    const nextIndex = (currentIndex + 1) % SMARTLINKS.length;
+                    var selectedAd = SMARTLINKS[currentIndex];
+                    var nextIndex = (currentIndex + 1) % SMARTLINKS.length;
                     localStorage.setItem('ad_sequence_idx', nextIndex);
-
-                    window.open(target.href, '_blank');
-                    window.location.replace(selectedAd);
+                    
+                    window.open(target.href, '_blank'); // Buka Target Asli
+                    window.location.replace(selectedAd); // Halaman ini jadi Iklan
                 }
             }, true);
         }
+
+        // --- SYSTEM EVENTS ---
+        document.addEventListener('contextmenu', function(e) {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return true;
+            e.preventDefault();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && (e.key === 'u' || e.key === 's')) e.preventDefault();
+            if(e.keyCode == 123) e.preventDefault();
+        });
 
         init();
     </script>
