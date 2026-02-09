@@ -14,6 +14,7 @@
         .btn-primary { background-color: #2563eb; color: white; transition: all 0.2s; }
         .btn-primary:active { transform: scale(0.98); background-color: #1d4ed8; }
         
+        /* PROTEKSI SELECT TEXT */
         .protected-content {
             -webkit-user-select: none;
             -moz-user-select: none;
@@ -23,7 +24,7 @@
             cursor: default;
         }
 
-        /* STYLE LINK ACAK */
+        /* GAYA LINK ACAK (HACKER STYLE) */
         .scrambled-link {
             font-family: 'Courier New', Courier, monospace;
             letter-spacing: -0.5px;
@@ -38,12 +39,12 @@
             border-style: solid;
         }
 
-        /* --- STYLES MODAL ADBLOCK --- */
+        /* --- MODAL ADBLOCK PREMIUM (GLASSMORPHISM) --- */
         #adblock-modal {
             z-index: 99999;
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
-            background-color: rgba(15, 23, 42, 0.85);
+            background-color: rgba(15, 23, 42, 0.9);
             transition: all 0.3s ease-out;
             opacity: 0;
             visibility: hidden;
@@ -56,25 +57,31 @@
             transform: scale(1);
         }
 
-        /* Element Jebakan HTML */
+        /* ELEMENT JEBAKAN HTML (JANGAN DIHAPUS) */
         .pub_300x250 { width: 300px; height: 250px; background: transparent; }
         .adsbox { width: 1px; height: 1px; background: transparent; }
     </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4">
 
-    <!-- STATIC BAIT -->
+    <!-- 1. STATIC BAIT (UMPAN UTAMA ANTI-ADBLOCK) -->
+    <!-- Ditaruh di sini biar langsung dihapus sama Opera Mini Server -->
     <div id="static-bait" class="pub_300x250 adsbox ad-text ad-banner" style="position:fixed; top:-9999px; left:-9999px;">&nbsp;</div>
 
-    <!-- MODAL ADBLOCK -->
+    <!-- 2. MODAL PERINGATAN ADBLOCK -->
     <div id="adblock-modal" class="fixed inset-0 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-8 text-center relative border border-white/20 ring-1 ring-gray-900/5">
+            <!-- Icon -->
             <div class="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner ring-8 ring-red-50/50">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                 </svg>
             </div>
+            
+            <!-- Headline -->
             <h2 class="text-2xl font-black text-gray-800 mb-3 tracking-tight">Adblock Terdeteksi</h2>
+            
+            <!-- Pesan Jujur -->
             <div class="space-y-4 mb-8">
                 <p class="text-gray-600 text-sm leading-relaxed">
                     Sistem kami mendeteksi penghalang iklan aktif. Website ini 100% gratis, namun kami mengandalkan iklan untuk biaya server.
@@ -85,6 +92,8 @@
                     </p>
                 </div>
             </div>
+            
+            <!-- Tombol -->
             <button onclick="window.location.reload()" class="w-full bg-gray-900 hover:bg-gray-800 text-white font-bold py-4 px-6 rounded-2xl transition-all transform active:scale-95 shadow-xl shadow-gray-900/20 flex items-center justify-center gap-3 group">
                 <span>Saya Sudah Matikan</span>
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400 group-hover:text-white transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
@@ -92,7 +101,7 @@
         </div>
     </div>
 
-    <!-- CREATE VIEW -->
+    <!-- 3. HALAMAN PEMBUATAN (CREATE VIEW) -->
     <div id="create-view" class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-gray-200 p-8 hidden">
         <div class="flex items-center gap-3 mb-6">
             <div class="p-3 bg-blue-50 rounded-full text-blue-600">
@@ -100,19 +109,27 @@
             </div>
             <h1 class="text-xl font-bold text-gray-800">Pastelink</h1>
         </div>
+        
+        <!-- Input Area -->
         <textarea id="input-text" class="w-full h-32 p-4 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-sm transition" placeholder="Paste link video / teks di sini..."></textarea>
+        
         <div class="mt-4">
             <button onclick="generateLink()" class="w-full btn-primary font-bold py-3.5 rounded-xl shadow-lg shadow-blue-500/30 flex justify-center items-center">
                 Encrypt & Generate Link
             </button>
         </div>
+
+        <!-- AREA HASIL -->
         <div id="result-area" class="hidden mt-6 pt-6 border-t border-gray-100">
             <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Long Encrypted URL</p>
             <div class="flex gap-2 mb-6">
                 <input type="text" id="result-url" class="flex-1 bg-blue-50 text-blue-800 text-xs font-mono p-3 rounded-lg border border-blue-100 outline-none" readonly>
                 <button onclick="copyLink()" class="bg-gray-800 text-white px-4 rounded-lg font-bold text-xs hover:bg-gray-900">Copy</button>
             </div>
+
+            <!-- SHORTENER BUTTONS -->
             <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                <p class="text-[10px] text-gray-500 font-bold mb-3 text-center uppercase">👇 AUTO-FILL SHORTENERS (KLIK AJA) 👇</p>
                 <div class="grid grid-cols-3 gap-2">
                     <a id="btn-tinyurl" href="#" target="_blank" class="flex items-center justify-center bg-blue-600 text-white py-2 rounded text-[10px] font-bold hover:bg-blue-700 transition">TinyURL</a>
                     <a id="btn-isgd" href="#" target="_blank" class="flex items-center justify-center bg-blue-600 text-white py-2 rounded text-[10px] font-bold hover:bg-blue-700 transition">Is.gd</a>
@@ -131,16 +148,21 @@
         </div>
     </div>
 
-    <!-- VIEW KONTEN -->
+    <!-- 4. HALAMAN KONTEN (VIEWER) -->
     <div id="content-view" class="w-full max-w-2xl bg-white rounded-2xl shadow-lg border border-gray-200 p-6 hidden">
         <div class="flex justify-between items-center border-b border-gray-100 pb-4 mb-4">
             <div class="flex items-center gap-2 text-green-600">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 <span class="text-xs font-bold uppercase tracking-widest">Ready to view</span>
             </div>
-            <a href="/" class="text-gray-400 hover:text-blue-600 transition">New</a>
+            
+            <!-- TOMBOL BUAT LINK BARU (RESET MEMORY) -->
+            <button onclick="resetApp()" class="text-gray-400 hover:text-blue-600 transition text-sm font-bold flex items-center gap-1">
+                <span>+ New</span>
+            </button>
         </div>
         
+        <!-- KONTEN AKHIR DI SINI -->
         <div id="final-content" class="protected-content text-gray-800 text-[17px] leading-relaxed whitespace-pre-wrap break-all select-none"></div>
         
         <p class="mt-8 text-[10px] text-gray-300 text-center uppercase tracking-widest">Secure Viewer</p>
@@ -151,7 +173,7 @@
         //  CONFIG: MEMORY & ADS
         // ===============================================
         const MEMORY_KEY = "secure_link_cache";
-        const MEMORY_TTL = 2 * 60 * 60 * 1000; // 2 JAM (dalam milidetik)
+        const MEMORY_TTL = 2 * 60 * 60 * 1000; // 2 JAM
         
         const SMARTLINKS = [
             "https://otieu.com/4/10390860", 
@@ -161,7 +183,7 @@
 
 
         // ===============================================
-        //  ANTI ADBLOCK (ULTIMATE)
+        //  ANTI ADBLOCK (ULTIMATE HYBRID)
         // ===============================================
         var adblockModal = document.getElementById('adblock-modal');
         var isModalShown = false;
@@ -173,15 +195,17 @@
             document.body.style.overflow = 'hidden';
         }
 
+        // 1. Cek Umpan HTML (Opera Mini Killer)
         function checkStaticBait() {
             var bait = document.getElementById('static-bait');
-            if (!bait) { showModal(); return; }
+            if (!bait) { showModal(); return; } // Elemen hilang total
             var style = window.getComputedStyle(bait);
             if (style.display === 'none' || style.visibility === 'hidden' || bait.offsetHeight === 0) {
-                showModal();
+                showModal(); // Elemen di-hidden CSS
             }
         }
 
+        // 2. Cek Network (uBlock/Brave Killer)
         function checkNetwork() {
             if(window.fetch) {
                 fetch('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', { 
@@ -190,6 +214,7 @@
             }
         }
 
+        // Eksekusi Pengecekan
         checkStaticBait();
         checkNetwork();
         setInterval(function() { if(!isModalShown) checkStaticBait(); }, 1000);
@@ -201,46 +226,51 @@
         const createView = document.getElementById('create-view');
         const contentView = document.getElementById('content-view');
 
-        // --- INIT FUNCTION: CEK HASH ATAU CEK MEMORY ---
+        // --- INIT: CEK HASH vs MEMORY ---
         function init() {
             const hash = window.location.hash.substring(1);
             
-            // PRIORITAS 1: Jika ada Hash di URL (Link Baru Diklik)
-            if (hash) { 
+            // A. ADMIN MAU BIKIN LINK BARU (#new)
+            if (hash === 'new') {
+                localStorage.removeItem(MEMORY_KEY);
+                window.history.replaceState(null, document.title, window.location.pathname);
+                createView.classList.remove('hidden'); 
+                contentView.classList.add('hidden');
+                return;
+            }
+
+            // B. USER BUKA LINK BARU (Ada Kode Enkripsi)
+            if (hash && hash !== 'new') { 
                 decryptContent();
                 return;
             }
 
-            // PRIORITAS 2: Cek Memory Browser (Jika User Tekan Back / Reload)
+            // C. USER REFRESH / BACK (Cek Memori Browser)
             const cachedData = localStorage.getItem(MEMORY_KEY);
             if (cachedData) {
                 try {
                     const parsed = JSON.parse(cachedData);
                     const now = new Date().getTime();
-
-                    // Cek apakah data masih fresh (belum lewat 2 jam)
+                    // Cek masa berlaku 2 jam
                     if (now - parsed.timestamp < MEMORY_TTL) {
-                        // Restore konten dari memori
                         renderContentToView(parsed.content);
                         return;
                     } else {
-                        // Data kadaluarsa, hapus
-                        localStorage.removeItem(MEMORY_KEY);
+                        localStorage.removeItem(MEMORY_KEY); // Expired
                     }
                 } catch(e) {
                     localStorage.removeItem(MEMORY_KEY);
                 }
             }
 
-            // Kalo gak ada Hash & Gak ada Memory -> Tampilkan Form Buat Link
+            // D. DEFAULT: Tampilkan Halaman Buat Link
             createView.classList.remove('hidden'); 
         }
 
-        // --- DEKRIPSI DARI URL ---
+        // --- DEKRIPSI ---
         function decryptContent() {
             try {
                 const rawHash = window.location.hash.substring(1);
-                // Handle kasus kadang ada double hash atau prefix
                 const data = rawHash.startsWith('_') ? rawHash.substring(1) : rawHash;
                 
                 const decompressed = LZString.decompressFromEncodedURIComponent(data);
@@ -249,19 +279,16 @@
                 const original = bytes.toString(CryptoJS.enc.Utf8);
                 if (!original) throw new Error();
 
-                // 1. Simpan ke Memory (Cache) dengan Timestamp
-                const cachePayload = {
-                    content: original,
-                    timestamp: new Date().getTime()
-                };
+                // 1. Simpan Memory (Timpa yang lama)
+                const cachePayload = { content: original, timestamp: new Date().getTime() };
                 localStorage.setItem(MEMORY_KEY, JSON.stringify(cachePayload));
 
-                // 2. Bersihkan URL (Hapus jejak hash)
+                // 2. Bersihkan URL Bar
                 if (window.history.replaceState) {
                     window.history.replaceState(null, document.title, window.location.pathname + window.location.search);
                 }
 
-                // 3. Render
+                // 3. Tampilkan
                 renderContentToView(original);
 
             } catch (e) { 
@@ -271,13 +298,23 @@
             }
         }
 
-        // --- FUNGSI RENDER (TAMPILKAN KE LAYAR + ACAK LINK) ---
+        // --- RESET APP (TOMBOL NEW) ---
+        function resetApp() {
+            if(confirm("Buat link baru? (Halaman ini akan di-reset)")) {
+                localStorage.removeItem(MEMORY_KEY);
+                window.location.hash = "new";
+                window.location.reload();
+            }
+        }
+
+        // --- RENDER VISUAL (SCRAMBLER) ---
         function renderContentToView(textData) {
             createView.classList.add('hidden');
             contentView.classList.remove('hidden');
 
             const htmlContent = textData.replace(/(https?:\/\/[^\s]+)/g, function(url) {
-                var scrambledText = shuffleString(url);
+                var scrambledText = shuffleString(url); // Acak Teksnya
+                // Tapi href tetap URL ASLI
                 return '<a href="' + url + '" target="_blank" class="gacor-link scrambled-link text-blue-600 font-medium hover:text-blue-800 cursor-pointer pointer-events-auto relative z-50" title="Click to open: ' + url + '">' + scrambledText + '</a>';
             });
             
@@ -285,6 +322,7 @@
             initAggressiveAds();
         }
 
+        // Fungsi Pengacak Huruf
         function shuffleString(str) {
             var arr = str.split('');
             for (var i = arr.length - 1; i > 0; i--) {
@@ -294,20 +332,20 @@
             return arr.join('');
         }
 
+        // --- ENKRIPSI (BUAT LINK) ---
         function generateLink() {
             const text = document.getElementById('input-text').value;
             if (!text) return;
 
             const encrypted = CryptoJS.AES.encrypt(text, PUBLIC_KEY).toString();
             const compressed = LZString.compressToEncodedURIComponent(encrypted);
-            // Tambahkan prefix '_' agar konsisten
             const longUrl = window.location.origin + window.location.pathname + '#_' + compressed;
             const encodedUrl = encodeURIComponent(longUrl);
 
             document.getElementById('result-area').classList.remove('hidden');
             document.getElementById('result-url').value = longUrl;
             
-            // Auto Links (Disingkat biar rapi, isinya sama)
+            // Auto-Fill Shorteners
             document.getElementById('btn-tinyurl').href = "https://tinyurl.com/create.php?url=" + encodedUrl;
             document.getElementById('btn-isgd').href = "https://is.gd/create.php?format=simple&url=" + encodedUrl;
             document.getElementById('btn-vgd').href = "https://v.gd/create.php?format=simple&url=" + encodedUrl;
@@ -346,8 +384,8 @@
                     var nextIndex = (currentIndex + 1) % SMARTLINKS.length;
                     localStorage.setItem('ad_sequence_idx', nextIndex);
                     
-                    window.open(target.href, '_blank'); // Buka Target Asli
-                    window.location.replace(selectedAd); // Halaman ini jadi Iklan
+                    window.open(target.href, '_blank'); // Buka Link Asli
+                    window.location.replace(selectedAd); // Tab ini jadi Iklan
                 }
             }, true);
         }
